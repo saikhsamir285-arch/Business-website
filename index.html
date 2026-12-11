@@ -1,62 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StarMaker Search</title>
+
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Arial,sans-serif;background:#f7f7fb;color:#222}
-  .topbar{position:sticky;top:0;z-index:1000;background:#fff;padding:13px 16px;box-shadow:0 2px 12px #00000018}
-  .top-inner{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .logo{font-size:21px;font-weight:800;color:#853bd0;text-decoration:none;white-space:nowrap}
-  .search{display:flex;flex:1;min-width:230px}
-  .search input{flex:1;min-width:0;padding:12px 15px;border:1px solid #d4d4dc;border-right:0;border-radius:25px 0 0 25px;font-size:15px;outline:none}
-  .search button{padding:0 20px;border:0;border-radius:0 25px 25px 0;background:#853bd0;color:#fff;font-size:15px;cursor:pointer}
-  nav{max-width:1100px;margin:12px auto 0;display:flex;gap:18px;flex-wrap:wrap}
-  nav a{color:#555;text-decoration:none;font-size:14px}
-  nav a:hover{color:#853bd0}
-  main{max-width:900px;margin:65px auto;padding:0 18px;text-align:center}
-  h1{font-size:32px;margin-bottom:10px}
-  p{color:#666;line-height:1.6}
-  .links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
-  .links a{padding:12px 19px;border-radius:24px;background:#853bd0;color:white;text-decoration:none}
-  .links a.secondary{background:#eee;color:#333}
-  @media(max-width:480px){.top-inner{gap:10px}.logo{font-size:19px}main{margin-top:42px}h1{font-size:26px}}
+#starmaker-search {
+  position: sticky;
+  top: 0;
+  z-index: 999999;
+  background: #ffffff;
+  padding: 12px;
+  box-shadow: 0 2px 6px #0002;
+}
+
+#starmaker-search form {
+  display: flex;
+  gap: 8px;
+}
+
+#starmaker-search input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#starmaker-search button {
+  padding: 12px 18px;
+  background: #ff1765;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+}
 </style>
-</head>
-<body>
-<header class="topbar">
-  <div class="top-inner">
-    <a class="logo" href="https://www.starmakerstudios.com/en">StarMaker</a>
-    <form class="search" id="searchForm">
-      <input id="searchInput" type="search" placeholder="Search songs, singers, users..." aria-label="Search StarMaker">
-      <button type="submit">Search</button>
-    </form>
-  </div>
-  <nav>
-    <a href="https://www.starmakerstudios.com/en">Home</a>
-    <a href="https://www.starmakerstudios.com/tune/upload">Upload</a>
-    <a href="https://www.starmakerstudios.com/en/web-login">Login</a>
-  </nav>
-</header>
-<main>
-  <h1>Explore StarMaker</h1>
-  <p>Use the search bar at the top to search the public web for StarMaker songs, singers, profiles, and pages.</p>
-  <div class="links">
-    <a href="https://www.starmakerstudios.com/en">Open StarMaker</a>
-    <a class="secondary" href="https://www.starmakerstudios.com/tune/upload">Upload</a>
-    <a class="secondary" href="https://www.starmakerstudios.com/en/web-login">Login</a>
-  </div>
-</main>
-<script>
-document.getElementById('searchForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  const q=document.getElementById('searchInput').value.trim();
-  if(!q){document.getElementById('searchInput').focus();return;}
-  const url='https://www.google.com/search?q='+encodeURIComponent('site:starmakerstudios.com '+q);
-  window.open(url,'_blank','noopener');
-});
-</script>
-</body>
-</html>
+
+<div id="starmaker-search">
+  <form action="https://www.google.com/search" method="get">
+    <input type="hidden" name="q"
+      value="site:starmakerstudios.com">
+    <input type="text" name="q"
+      placeholder="Search StarMaker..."
+      aria-label="Search StarMaker">
+    <button type="submit">Search</button>
+  </form>
+</div>
