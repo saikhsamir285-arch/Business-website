@@ -1,76 +1,78 @@
-<div id="my-search">
-  <input type="search" placeholder="Search here...">
-  <button>Search</button>
-</div>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
-#my-search {
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#starmaker-search {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  padding: 10px;
-  background: white;
-  z-index: 9999999;
-  display: flex;
-  box-sizing: border-box;
-  gap: 8px;
-}
-
-#my-search input {
-  flex: 1;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-}
-
-#my-search button {
-  background: #ff1765;
-  color: white;
-  border: 0;
-  padding: 10px 15px;
-  border-radius: 8px;
-}
-</style>
-<style>
-#starmaker-search {
-  position: sticky;
-  top: 0;
   z-index: 999999;
-  background: #ffffff;
-  padding: 12px;
-  box-shadow: 0 2px 6px #0002;
-}
-
-#starmaker-search form {
+  background: white;
+  padding: 10px;
+  box-sizing: border-box;
   display: flex;
   gap: 8px;
 }
 
 #starmaker-search input {
   flex: 1;
+  min-width: 0;
   padding: 12px;
   border: 1px solid #ccc;
   border-radius: 8px;
-  font-size: 16px;
 }
 
 #starmaker-search button {
-  padding: 12px 18px;
   background: #ff1765;
   color: white;
-  border: 0;
+  border: none;
+  padding: 10px 15px;
   border-radius: 8px;
 }
+
+#website {
+  width: 100%;
+  height: calc(100vh - 60px);
+  margin-top: 60px;
+  border: none;
+}
 </style>
+</head>
+
+<body>
 
 <div id="starmaker-search">
-  <form action="https://www.google.com/search" method="get">
-    <input type="hidden" name="q"
-      value="site:starmakerstudios.com">
-    <input type="text" name="q"
-      placeholder="Search StarMaker..."
-      aria-label="Search StarMaker">
-    <button type="submit">Search</button>
-  </form>
+  <input id="search" type="search"
+  placeholder="Search StarMaker...">
+  <button onclick="searchSite()">Search</button>
 </div>
+
+<iframe
+  id="website"
+  src="https://www.starmakerstudios.com/enjo">
+</iframe>
+
+<script>
+function searchSite() {
+  let q = document.getElementById("search").value;
+  if(q.trim()) {
+    window.open(
+      "https://www.google.com/search?q=" +
+      encodeURIComponent("site:starmakerstudios.com " + q),
+      "_blank"
+    );
+  }
+}
+</script>
+
+</body>
+</html>
