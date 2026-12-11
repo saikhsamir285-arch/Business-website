@@ -6,7 +6,110 @@
   <title>StarMaker Search</title>
   <style>
     * { box-sizing: border-box; }
-    body {
+    body <!-- StarMaker Upload Page: Top Search Bar
+     Paste this block at the TOP of the page's HTML, just after <body>.
+     It adds one search box for finding options 1–6 on the current page.
+-->
+<style>
+  #smTopSearchWrap {
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    width: 100%;
+    padding: 12px 14px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    box-sizing: border-box;
+  }
+  #smTopSearchInner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #smTopSearchInput {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 24px;
+    font-size: 15px;
+    outline: none;
+  }
+  #smTopSearchButton {
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 24px;
+    background: #7b35c9;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  #smTopSearchStatus {
+    max-width: 760px;
+    margin: 6px auto 0;
+    color: #666;
+    font: 12px Arial, sans-serif;
+  }
+  .sm-search-hidden { display: none !important; }
+</style>
+
+<div id="smTopSearchWrap">
+  <div id="smTopSearchInner">
+    <input id="smTopSearchInput" type="search"
+      placeholder="Search options 1–6..."
+      aria-label="Search options 1 to 6">
+    <button id="smTopSearchButton" type="button">Search</button>
+  </div>
+  <div id="smTopSearchStatus" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  const input = document.getElementById('smTopSearchInput');
+  const button = document.getElementById('smTopSearchButton');
+  const status = document.getElementById('smTopSearchStatus');
+
+  function searchOptions() {
+    const query = input.value.trim().toLowerCase();
+    // Search only visible page text/elements; does not access StarMaker's private data.
+    const candidates = Array.from(document.querySelectorAll(
+      'main button, main a, main label, main [role="button"], main input, main select, ' +
+      'body > div button, body > div a, body > div label'
+    )).filter(el => !el.closest('#smTopSearchWrap'));
+
+    candidates.forEach(el => el.classList.remove('sm-search-hidden'));
+
+    if (!query) {
+      status.textContent = 'Type a word or option number (1–6) to search this page.';
+      return;
+    }
+
+    let matches = 0;
+    candidates.forEach(el => {
+      const text = (el.innerText || el.textContent || el.getAttribute('aria-label') || '').toLowerCase();
+      const value = (el.value || '').toLowerCase();
+      const match = text.includes(query) || value.includes(query);
+      if (match) {
+        matches++;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        // Do not hide page controls; only count matches to avoid breaking the upload form.
+      }
+    });
+    status.textContent = matches
+      ? matches + ' matching page item(s) found.'
+      : 'No matching item found on this page. Try another word.';
+  }
+
+  button.addEventListener('click', searchOptions);
+  input.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') searchOptions();
+  });
+})();
+</script>
+  {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f5f6fa;
