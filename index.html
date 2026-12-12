@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -86,7 +87,7 @@ h2{font-size:25px}
  font-size:13px;
 }
 
-/* Guide popup - added without removing the original page content */
+/* Guide popup */
 .guide-overlay{
  display:none;position:fixed;inset:0;z-index:9999;
  background:rgba(13,10,25,.72);padding:14px;
@@ -108,14 +109,14 @@ h2{font-size:25px}
  font-size:25px;cursor:pointer;
 }
 .guide-hero-image {
-  display: block;
-  width: 100%;
-  max-width: 500px;
-  height: auto;
-  max-height: 350px;
-  object-fit: contain;
-  margin: 0 auto;
-  border-radius: 12px;
+ display:block;
+ width:100%;
+ max-width:500px;
+ height:auto;
+ max-height:350px;
+ object-fit:contain;
+ margin:0 auto;
+ border-radius:12px;
 }
 .guide-hero h2{font-size:clamp(25px,6vw,36px);line-height:1.25;margin:0 0 12px}
 .guide-hero p{font-size:16px;line-height:1.5;margin:0}
@@ -171,6 +172,7 @@ h2{font-size:25px}
  <div class="logo">STARMAKER</div>
  <button class="navtag" id="openGuide" type="button" aria-haspopup="dialog" aria-controls="songGuide" style="background:red !important; color:white !important; border:2px solid red !important; border-radius:8px;">SONG UPLOAD GUIDE</button>
 </nav>
+
 <section class="hero">
  <h1>STARMAKER PAR SONG UPLOAD KARNE KA TARIKA</h1>
  <div class="mic">🎤 🎶</div>
@@ -203,31 +205,20 @@ h2{font-size:25px}
 
   <hr style="border:0;border-top:1px solid #eee;margin:25px 0">
 
-<div class="tool-title">2. User-Agent Switcher</div>
-<p class="desc">Desktop browser identity</p>
+  <div class="tool-title">2. User-Agent Switcher</div>
+  <p class="desc">Desktop browser identity</p>
 
-<a class="btn dark"
-href="https://addons.mozilla.org/en-US/firefox/?utm_source=chatgpt.com" target="_blank" rel="noopener">
-Install User-Agent Switcher
-</a>
+  <a class="btn dark"
+  href="https://addons.mozilla.org/en-US/firefox/?utm_source=chatgpt.com" target="_blank" rel="noopener">
+  Install User-Agent Switcher
+  </a>
 
-<p class="desc">
-  Search bar mein ye likhein:
-  <br><br>
-  <b>User-Agent Switcher</b>
-  <button class="copy-btn" id="copyUA" type="button">Copy 📋</button>
-</p>
-
-</section>
-
-
-</section>
-
-<section class="card">
-  <h2>Important Description</h2>
   <p class="desc">
-
-
+   Search bar mein ye likhein:
+   <br><br>
+   <b>User-Agent Switcher</b>
+   <button class="copy-btn" id="copyUA" type="button">Copy 📋</button>
+  </p>
  </section>
 
  <section class="card">
@@ -250,33 +241,43 @@ Install User-Agent Switcher
  Independent StarMaker Tutorial | Designed by DJ CRACK
 </div>
 
-<!-- New guide popup. Original page sections above remain in place. -->
+<!-- Guide popup -->
 <div class="guide-overlay" id="songGuide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
  <div class="guide-panel">
+
   <div class="guide-top">
- <strong>STARMAKER • SONG UPLOAD GUIDE</strong>
-<button class="close-guide" id="closeGuide" type="button" aria-label="Close guide">×</button>
-</div>
+   <strong id="guideTitle">STARMAKER • SONG UPLOAD GUIDE</strong>
+   <button class="close-guide" id="closeGuide" type="button" aria-label="Close guide">×</button>
+  </div>
 
-<div class="guide-hero">
-<img src="guide.png" alt="StarMaker Guide" class="guide-hero-image">
-</div>
+  <div class="guide-hero">
+   <img src="guide.png" alt="StarMaker Guide" class="guide-hero-image">
+  </div>
 
-<div class="guide-content">
+  <div class="guide-content">
+
    <section class="guide-card">
     <h3>Step-by-step setup</h3>
+
     <div class="guide-step"><div class="guide-num">1</div><div><h4>Firefox open ya install karein</h4><p>Android phone mein Firefox browser kholein. Install nahi hai to Play Store se install karein.</p><a class="guide-btn" href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener">Firefox install karein</a></div></div>
+
     <div class="guide-step"><div class="guide-num">2</div><div><h4>Firefox mein Add-ons kholein</h4><p>Firefox ke three-dot menu (⋮) par tap karein, phir <b>Add-ons</b> ya <b>Extensions</b> option kholein.</p></div></div>
+
     <div class="guide-step"><div class="guide-num">3</div><div><h4>Tampermonkey install karein</h4><p>Add-ons page par Tampermonkey search karein. Official add-on page kholkar <b>Add to Firefox</b> dabayein aur jo permissions dikhaye unhe padhkar install confirm karein.</p><a class="guide-btn" href="https://addons.mozilla.org/firefox/addon/tampermonkey/" target="_blank" rel="noopener">Official Tampermonkey page</a></div></div>
+
     <div class="guide-step"><div class="guide-num">4</div><div><h4>Tampermonkey open karke New Script banayein</h4><p>Firefox menu → Add-ons → Tampermonkey kholein. Dashboard mein <b>＋</b> ya <b>Create a new script</b> par tap karein. Script editor khul jayega.</p></div></div>
+
     <div class="guide-step"><div class="guide-num">5</div><div><h4>JavaScript Userscript paste karein</h4><p>Neeche diye gaye <b>Copy Code</b> button ko dabayein. Tampermonkey editor mein pehle se maujood sample code select karke replace karein aur copied code paste karein.</p></div></div>
+
     <div class="guide-step"><div class="guide-num">6</div><div><h4>Script Save karein</h4><p>Editor ke <b>File → Save</b> ya save icon par tap karein. Dashboard mein script ka naam <b>StarMaker Desktop + Google Search</b> dikhna chahiye aur script enabled honi chahiye.</p><div class="guide-ok">Aapka script save hone ke baad Tampermonkey Dashboard mein listed hona chahiye. StarMaker website Firefox mein kholkar test karein.</div></div></div>
+
     <div class="guide-step"><div class="guide-num">7</div><div><h4>StarMaker ko Desktop Site mein kholein</h4><p>Firefox mein StarMaker website kholein → three-dot menu (⋮) → <b>Desktop site</b> ko on karein → page reload karein.</p><a class="guide-btn" href="https://www.starmakerstudios.com/" target="_blank" rel="noopener">StarMaker open karein</a></div></div>
    </section>
 
    <section class="guide-card">
     <div class="code-title"><h3 style="margin:0">JavaScript Userscript File</h3><button class="copy-btn" id="copyScript" type="button">Copy Code</button></div>
     <p>Yeh CSS file nahi hai. Yeh JavaScript Userscript hai. Is poore code ko Tampermonkey ke <b>New Script</b> editor mein paste karein.</p>
+
     <pre class="code-box" id="userscriptCode">// ==UserScript==
 // @name         StarMaker Desktop + Google Search
 // @namespace    starmaker-custom
@@ -336,14 +337,19 @@ Install User-Agent Switcher
     { childList: true, subtree: true }
   );
 })();</pre>
+
     <div class="copy-status" id="copyStatus" aria-live="polite">Copy Code dabakar poora script copy karein.</div>
    </section>
 
    <section class="guide-card">
     <h3>User-Agent Switcher kaise use karein (Optional)</h3>
+
     <div class="guide-step"><div class="guide-num">8</div><div><h4>Extension install karein</h4><p>Firefox Add-ons mein User-Agent Switcher and Manager ka page kholein aur install karein.</p><a class="guide-btn dark-btn" href="https://addons.mozilla.org/firefox/addon/user-agent-string-switcher/" target="_blank" rel="noopener">User-Agent Switcher page</a></div></div>
+
     <div class="guide-step"><div class="guide-num">9</div><div><h4>Extension open karke desktop profile chunein</h4><p>Firefox menu → Add-ons → User-Agent Switcher and Manager open karein. Agar preset list mein desktop browser profile available ho, to desktop Chrome/Windows jaisa profile select karke apply/save karein (agar option diya ho), phir StarMaker page reload karke test karein.</p></div></div>
+
     <div class="guide-note"><b>Important checkbox note:</b> Extension ke version ke hisaab se settings aur checkbox alag ho sakte hain. Bina actual settings screen dekhe kisi unknown checkbox ko tick na karein. Randomize ya global settings ko bina samjhe enable na karein. Aap settings ka screenshot bhejenge to exact option identify kiya ja sakta hai.</div>
+
     <div class="guide-note"><b>Yaad rakhein:</b> Pehle Firefox ka built-in <b>Desktop site</b> option try karein. User-Agent Switcher optional hai, har user ko iski zaroorat nahi hoti.</div>
    </section>
 
@@ -357,6 +363,7 @@ Install User-Agent Switcher
     </ul>
     <div class="guide-note">Yeh Userscript StarMaker page ke top par Google search bar add karta hai. Yeh apne aap songs upload nahi karta; song upload ka feature StarMaker website/account par available hona zaroori hai.</div>
    </section>
+
   </div>
  </div>
 </div>
@@ -366,39 +373,68 @@ Install User-Agent Switcher
  const overlay=document.getElementById('songGuide');
  const openBtn=document.getElementById('openGuide');
  const closeBtn=document.getElementById('closeGuide');
- function openGuide(){overlay.classList.add('open');document.body.style.overflow='hidden';closeBtn.focus();}
- function closeGuide(){overlay.classList.remove('open');document.body.style.overflow='';openBtn.focus();}
+
+ function openGuide(){
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  closeBtn.focus();
+ }
+
+ function closeGuide(){
+  overlay.classList.remove('open');
+  document.body.style.overflow='';
+  openBtn.focus();
+ }
+
  openBtn.addEventListener('click',openGuide);
  closeBtn.addEventListener('click',closeGuide);
- overlay.addEventListener('click',function(e){if(e.target===overlay)closeGuide();});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('open'))closeGuide();});
- document.getElementById('copyScript').addEventListener('click',async function(){
-   const code=document.getElementById('userscriptCode').textContent;
-   const status=document.getElementById('copyStatus');
-   const button=this;
-   try{
-     await navigator.clipboard.writeText(code);
-     button.textContent='Copied ✓';
-     status.textContent='Poora Userscript copy ho gaya. Ab Tampermonkey editor mein paste karein.';
-   }catch(err){
-     const range=document.createRange();range.selectNodeContents(document.getElementById('userscriptCode'));
-     const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-     status.textContent='Code select kar diya gaya hai. Long press karke Copy chunein.';
-   }
-   setTimeout(()=>button.textContent='Copy Code',2200);
+
+ overlay.addEventListener('click',function(e){
+  if(e.target===overlay)closeGuide();
  });
 
-document.getElementById('copyUA').addEventListener('click', async function(){
-  try {
-    await navigator.clipboard.writeText('Install User-Agent Switcher');
-    this.textContent = 'Copied ✓';
-    setTimeout(() => this.textContent = 'Copy 📋', 2000);
-  } catch (e) {
-    this.textContent = 'Copy failed';
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&overlay.classList.contains('open'))closeGuide();
+ });
+
+ document.getElementById('copyScript').addEventListener('click',async function(){
+  const code=document.getElementById('userscriptCode').textContent;
+  const status=document.getElementById('copyStatus');
+  const button=this;
+
+  try{
+   await navigator.clipboard.writeText(code);
+   button.textContent='Copied ✓';
+   status.textContent='Poora Userscript copy ho gaya. Ab Tampermonkey editor mein paste karein.';
+  }catch(err){
+   const range=document.createRange();
+   range.selectNodeContents(document.getElementById('userscriptCode'));
+   const selection=window.getSelection();
+   selection.removeAllRanges();
+   selection.addRange(range);
+   status.textContent='Code select kar diya gaya hai. Long press karke Copy chunein.';
   }
-});
+
+  setTimeout(()=>button.textContent='Copy Code',2200);
+ });
+
+ // User-Agent Switcher copy button
+ const copyUAButton=document.getElementById('copyUA');
+
+ if(copyUAButton){
+  copyUAButton.addEventListener('click',async function(){
+   try{
+    await navigator.clipboard.writeText('User-Agent Switcher');
+    this.textContent='Copied ✓';
+    setTimeout(()=>this.textContent='Copy 📋',2000);
+   }catch(e){
+    this.textContent='Copy failed';
+   }
+  });
+ }
 
 })();
 </script>
+
 </body>
 </html>
