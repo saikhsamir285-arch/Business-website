@@ -258,5 +258,79 @@ document.getElementById("searchInput")
 });
 </script>
 
+
+// ==UserScript==
+// @name         StarMaker Lyrics Time Button
+// @namespace    starmaker-lyrics
+// @version      1.0
+// @match        https://www.starmakerstudios.com/tune/upload*
+// @run-at       document-end
+// ==/UserScript==
+
+(function () {
+    'use strict';
+
+    function addLyricsButton() {
+        if (document.getElementById('lyrics-time-box')) return;
+
+        const box = document.createElement('div');
+        box.id = 'lyrics-time-box';
+        box.style.cssText = `
+            position: fixed;
+            top: 65px;
+            right: 10px;
+            z-index: 9999999;
+            display: flex;
+            gap: 5px;
+            background: white;
+            padding: 7px;
+            border: 2px solid #ff1765;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0004;
+        `;
+
+        const button = document.createElement('button');
+        button.textContent = 'LYRICS TIME';
+        button.style.cssText = `
+            background: #ff1765;
+            color: white;
+            border: 0;
+            border-radius: 7px;
+            padding: 12px;
+            font-weight: bold;
+        `;
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.inputMode = 'decimal';
+        input.placeholder = 'Enter time';
+        input.style.cssText = `
+            display: none;
+            width: 110px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            padding: 8px;
+        `;
+
+        button.onclick = function () {
+            input.style.display = 'block';
+            input.focus();
+        };
+
+        box.appendChild(button);
+        box.appendChild(input);
+        document.body.appendChild(box);
+    }
+
+    addLyricsButton();
+
+    new MutationObserver(addLyricsButton).observe(
+        document.documentElement,
+        { childList: true, subtree: true }
+    );
+})();
+
+
 </body>
 </html>
