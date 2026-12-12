@@ -376,6 +376,20 @@ Install User-Agent Switcher
  });
 })();
 </script>
+   setTimeout(()=>button.textContent='Copy Code',2200);
+ });
 
+document.getElementById('copyUA').addEventListener('click', async function(){
+  try {
+    await navigator.clipboard.writeText('Install User-Agent Switcher');
+    this.textContent = 'Copied ✓';
+    setTimeout(() => this.textContent = 'Copy 📋', 2000);
+  } catch (e) {
+    this.textContent = 'Copy failed';
+  }
+});
+
+})();
+</script>
 </body>
 </html>
