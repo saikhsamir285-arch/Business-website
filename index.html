@@ -7,9 +7,7 @@
 <title>StarMaker Search & Upload</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -18,7 +16,6 @@ body {
   background: #f5f5f7;
 }
 
-/* Fixed Search Bar */
 #starmaker-search {
   position: sticky;
   top: 0;
@@ -47,10 +44,8 @@ body {
   border-radius: 8px;
   padding: 0 18px;
   font-size: 14px;
-  cursor: pointer;
 }
 
-/* Main Website Area */
 .main {
   padding: 25px 15px;
   text-align: center;
@@ -100,34 +95,83 @@ body {
   margin-top: 22px;
 }
 
-.upload-btn:active {
-  opacity: .8;
-}
-
 .info {
   margin-top: 25px;
   font-size: 13px;
   color: #777;
   line-height: 1.7;
 }
+
+.lyrics-box {
+  background: white;
+  padding: 20px 15px;
+  margin: 22px auto;
+  max-width: 500px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #0001;
+}
+
+.lyrics-box h2 {
+  color: #ff1765;
+}
+
+.lyrics-box label {
+  display: block;
+  text-align: left;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.lyrics-box input {
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+  border: 2px solid #ff1765;
+  border-radius: 9px;
+  outline: none;
+}
+
+.dj-section {
+  background: #080808;
+  color: white;
+  padding: 25px 10px;
+  margin-top: 25px;
+}
+
+.dj-section h1 {
+  color: red;
+  font-size: 38px;
+  text-shadow: 0 0 15px red;
+}
+
+.dj-section h2 {
+  color: gold;
+  font-size: 32px;
+}
+
+.dj-section button {
+  display: block;
+  width: 90%;
+  margin: 20px auto;
+  padding: 16px;
+  border: 2px solid red;
+  border-radius: 12px;
+  background: black;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
 </style>
 </head>
 
 <body>
 
-<!-- SEARCH BAR -->
 <div id="starmaker-search">
-  <input
-    type="search"
-    id="searchInput"
-    placeholder="Search StarMaker..."
-  >
-  <button type="button" onclick="searchSite()">
-    Search
-  </button>
+  <input type="search" id="searchInput"
+  placeholder="Search StarMaker...">
+  <button type="button" onclick="searchSite()">Search</button>
 </div>
 
-<!-- MAIN CONTENT -->
 <div class="main">
 
   <div class="logo">StarMaker</div>
@@ -137,22 +181,17 @@ body {
   </div>
 
   <div class="upload-card">
-
     <h2>Upload Your Own Songs</h2>
-
     <p>
       Welcome to StarMaker Sharebook.
       Open the official StarMaker website
       to upload your instrumental tracks.
     </p>
 
-    <a
-      class="upload-btn"
-      href="https://www.starmakerstudios.com/en"
-      target="_blank"
-      rel="noopener"
-    >
-      OPEN STARMaker WEBSITE
+    <a class="upload-btn"
+       href="https://www.starmakerstudios.com/en"
+       target="_blank" rel="noopener">
+      OPEN STARMAKER WEBSITE
     </a>
 
     <div class="info">
@@ -165,9 +204,33 @@ body {
         Upload Instructions
       </a>
     </div>
-
   </div>
 
+  <div class="lyrics-box">
+    <h2>LYRICS TIME</h2>
+    <label for="lyricsTime">Enter Lyrics Time</label>
+    <input
+      type="text"
+      id="lyricsTime"
+      inputmode="decimal"
+      placeholder="Touch here to open keypad"
+      autocomplete="off"
+    >
+  </div>
+
+</div>
+
+<div class="dj-section">
+  <h1>WEB MAKER</h1>
+  <h2>MR DJ CRACK</h2>
+
+  <button onclick="location.href='https://www.starmakerstudios.com/en'">
+    OPEN STARMAKER
+  </button>
+
+  <button onclick="location.href='https://www.mozilla.org/firefox/android/'">
+    OPEN FIREFOX
+  </button>
 </div>
 
 <script>
@@ -182,11 +245,9 @@ function searchSite() {
 
   const url =
     "https://www.google.com/search?q=" +
-    encodeURIComponent(
-      "site:starmakerstudios.com " + input
-    );
+    encodeURIComponent("site:starmakerstudios.com " + input);
 
-  window.open(url, "_blank", "noopener");
+  window.open(url, "_blank");
 }
 
 document.getElementById("searchInput")
