@@ -1,86 +1,98 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StarMaker Search</title>
 
 <style>
+* { box-sizing: border-box; }
+
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #111;
+  margin: 0;
+  background: #111;
+  font-family: Arial, sans-serif;
 }
-.search-bar {
-    display: flex;
-    gap: 8px;
-    padding: 10px;
-    background: #222;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+
+.searchbar {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background: #222;
 }
-.search-bar input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px;
-    border: 0;
-    border-radius: 6px;
-    font-size: 16px;
+
+.searchbar input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 16px;
 }
-.search-bar button {
-    padding: 12px 18px;
-    border: 0;
-    border-radius: 6px;
-    background: #ff9800;
-    color: white;
-    font-size: 15px;
+
+.searchbar button {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #ff9800;
+  color: white;
+  font-size: 15px;
 }
-.open-site {
-    display: block;
-    margin: 12px;
-    padding: 12px;
-    text-align: center;
-    background: #ff9800;
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
+
+.site {
+  width: 100%;
+  height: calc(100vh - 58px);
+  border: 0;
+  background: white;
+}
+
+.notice {
+  color: white;
+  text-align: center;
+  padding: 8px;
+  font-size: 13px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="search-bar">
-    <input id="search" type="search" placeholder="Search here...">
-    <button onclick="searchGoogle()">Search</button>
+<div class="searchbar">
+  <input id="search" type="search"
+         placeholder="Search here...">
+  <button onclick="searchGoogle()">Search</button>
 </div>
 
-<a class="open-site"
-   href="https://www.starmakerstudios.com/tune/upload"
-   target="_blank">
-   Open StarMaker Official Site
-</a>
+<div class="notice">
+  StarMaker Official Website
+</div>
+
+<iframe
+  class="site"
+  src="https://www.starmakerstudios.com/tune/upload"
+  allow="clipboard-read; clipboard-write">
+</iframe>
 
 <script>
 function searchGoogle() {
-    let q = document.getElementById("search").value.trim();
-    if (q) {
-        window.open(
-            "https://www.google.com/search?q=" +
-            encodeURIComponent(q),
-            "_blank"
-        );
-    }
+  const q = document.getElementById("search").value.trim();
+  if (q) {
+    window.open(
+      "https://www.google.com/search?q=" +
+      encodeURIComponent(q),
+      "_blank"
+    );
+  }
 }
 </script>
 
 </body>
 </html>
 
-
-</div>
 
 <div class="dj-section">
   <h1>WEB MAKER</h1>
