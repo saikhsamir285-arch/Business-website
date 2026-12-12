@@ -4,219 +4,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StarMaker Search & Upload</title>
+<title>StarMaker Search</title>
 
 <style>
-* { box-sizing: border-box; }
-
 body {
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f5f7;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
 }
-
-#starmaker-search {
-  position: sticky;
-  top: 0;
-  z-index: 999999;
-  background: white;
-  padding: 12px 8px;
-  display: flex;
-  gap: 8px;
-  box-shadow: 0 2px 7px #0002;
+.search-bar {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    background: #222;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
-
-#starmaker-search input {
-  flex: 1;
-  min-width: 0;
-  padding: 13px 10px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 14px;
-  outline: none;
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 0;
+    border-radius: 6px;
+    font-size: 16px;
 }
-
-#starmaker-search button {
-  background: #ff1765;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 0 18px;
-  font-size: 14px;
+.search-bar button {
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: #ff9800;
+    color: white;
+    font-size: 15px;
 }
-
-.main {
-  padding: 25px 15px;
-  text-align: center;
-}
-
-.logo {
-  font-size: 30px;
-  font-weight: bold;
-  color: #ff1765;
-  margin-top: 25px;
-}
-
-.subtitle {
-  color: #666;
-  font-size: 15px;
-  margin: 12px 0 25px;
-}
-
-.upload-card {
-  background: white;
-  border-radius: 14px;
-  padding: 25px 15px;
-  box-shadow: 0 3px 12px #0001;
-  max-width: 500px;
-  margin: auto;
-}
-
-.upload-card h2 {
-  font-size: 21px;
-  color: #333;
-}
-
-.upload-card p {
-  color: #777;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.upload-btn {
-  display: block;
-  text-decoration: none;
-  background: #ff1765;
-  color: white;
-  padding: 15px;
-  border-radius: 9px;
-  font-weight: bold;
-  margin-top: 22px;
-}
-
-.info {
-  margin-top: 25px;
-  font-size: 13px;
-  color: #777;
-  line-height: 1.7;
-}
-
-.lyrics-box {
-  background: white;
-  padding: 20px 15px;
-  margin: 22px auto;
-  max-width: 500px;
-  border-radius: 14px;
-  box-shadow: 0 3px 12px #0001;
-}
-
-.lyrics-box h2 {
-  color: #ff1765;
-}
-
-.lyrics-box label {
-  display: block;
-  text-align: left;
-  margin-bottom: 8px;
-  font-weight: bold;
-}
-
-.lyrics-box input {
-  width: 100%;
-  padding: 16px;
-  font-size: 18px;
-  border: 2px solid #ff1765;
-  border-radius: 9px;
-  outline: none;
-}
-
-.dj-section {
-  background: #080808;
-  color: white;
-  padding: 25px 10px;
-  margin-top: 25px;
-}
-
-.dj-section h1 {
-  color: red;
-  font-size: 38px;
-  text-shadow: 0 0 15px red;
-}
-
-.dj-section h2 {
-  color: gold;
-  font-size: 32px;
-}
-
-.dj-section button {
-  display: block;
-  width: 90%;
-  margin: 20px auto;
-  padding: 16px;
-  border: 2px solid red;
-  border-radius: 12px;
-  background: black;
-  color: white;
-  font-size: 20px;
-  font-weight: bold;
+.open-site {
+    display: block;
+    margin: 12px;
+    padding: 12px;
+    text-align: center;
+    background: #ff9800;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
 }
 </style>
 </head>
 
 <body>
 
-<div id="starmaker-search">
-  <input type="search" id="searchInput"
-  placeholder="Search StarMaker...">
-  <button type="button" onclick="searchSite()">Search</button>
+<div class="search-bar">
+    <input id="search" type="search" placeholder="Search here...">
+    <button onclick="searchGoogle()">Search</button>
 </div>
 
-<div class="main">
+<a class="open-site"
+   href="https://www.starmakerstudios.com/tune/upload"
+   target="_blank">
+   Open StarMaker Official Site
+</a>
 
-  <div class="logo">StarMaker</div>
+<script>
+function searchGoogle() {
+    let q = document.getElementById("search").value.trim();
+    if (q) {
+        window.open(
+            "https://www.google.com/search?q=" +
+            encodeURIComponent(q),
+            "_blank"
+        );
+    }
+}
+</script>
 
-  <div class="subtitle">
-    Search and Upload Your Songs
-  </div>
+</body>
+</html>
 
-  <div class="upload-card">
-    <h2>Upload Your Own Songs</h2>
-    <p>
-      Welcome to StarMaker Sharebook.
-      Open the official StarMaker website
-      to upload your instrumental tracks.
-    </p>
-
-    <a class="upload-btn"
-       href="https://www.starmakerstudios.com/en"
-       target="_blank" rel="noopener">
-      OPEN STARMAKER WEBSITE
-    </a>
-
-    <div class="info">
-      Sign in to your StarMaker account.<br>
-      Then select Upload Tracks from the website menu.<br><br>
-      Official StarMaker Upload Help:
-      <br>
-      <a href="https://www.starmakerstudios.com/in/uploading-faq"
-         target="_blank" rel="noopener">
-        Upload Instructions
-      </a>
-    </div>
-  </div>
-
-  <div class="lyrics-box">
-    <h2>LYRICS TIME</h2>
-    <label for="lyricsTime">Enter Lyrics Time</label>
-    <input
-      type="text"
-      id="lyricsTime"
-      inputmode="decimal"
-      placeholder="Touch here to open keypad"
-      autocomplete="off"
-    >
-  </div>
 
 </div>
 
@@ -258,78 +120,6 @@ document.getElementById("searchInput")
 });
 </script>
 
-
-// ==UserScript==
-// @name         StarMaker Lyrics Time Button
-// @namespace    starmaker-lyrics
-// @version      1.0
-// @match        https://www.starmakerstudios.com/tune/upload*
-// @run-at       document-end
-// ==/UserScript==
-
-(function () {
-    'use strict';
-
-    function addLyricsButton() {
-        if (document.getElementById('lyrics-time-box')) return;
-
-        const box = document.createElement('div');
-        box.id = 'lyrics-time-box';
-        box.style.cssText = `
-            position: fixed;
-            top: 65px;
-            right: 10px;
-            z-index: 9999999;
-            display: flex;
-            gap: 5px;
-            background: white;
-            padding: 7px;
-            border: 2px solid #ff1765;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #0004;
-        `;
-
-        const button = document.createElement('button');
-        button.textContent = 'LYRICS TIME';
-        button.style.cssText = `
-            background: #ff1765;
-            color: white;
-            border: 0;
-            border-radius: 7px;
-            padding: 12px;
-            font-weight: bold;
-        `;
-
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.inputMode = 'decimal';
-        input.placeholder = 'Enter time';
-        input.style.cssText = `
-            display: none;
-            width: 110px;
-            font-size: 16px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-            padding: 8px;
-        `;
-
-        button.onclick = function () {
-            input.style.display = 'block';
-            input.focus();
-        };
-
-        box.appendChild(button);
-        box.appendChild(input);
-        document.body.appendChild(box);
-    }
-
-    addLyricsButton();
-
-    new MutationObserver(addLyricsButton).observe(
-        document.documentElement,
-        { childList: true, subtree: true }
-    );
-})();
 
 
 </body>
